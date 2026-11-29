@@ -1,0 +1,11 @@
+﻿Jednotka;Dispozice;Nájemník;Předpis Kč;Zaplaceno 11/2026 Kč;Datum platby;Nedoplatek 11/2026 Kč;Dluh před 11/2026 Kč;Dluh celkem Kč;Konec smlouvy;Poznámka
+1;1+kk;Nájemník A;10100;10100;3. 11. 2026;0;0;0;30. 6. 2027;
+2;2+1;Nájemník B;16600;16600;12. 11. 2026;0;0;0;31. 3. 2027;
+3;2+1;Nájemník C;17400;17400;20. 11. 2026;0;0;0;31. 12. 2026;neprodlužuje, převzetí bytu 31. 12.
+4;3+1;Nájemník D;20900;20900;4. 11. 2026;0;0;0;doba neurčitá;
+5;1+1;Nájemník E;12600;6000;5. 11. 2026;6600;6600;13200;30. 9. 2027;
+6;2+kk;Nájemník F;16900;16900;2. 11. 2026;0;0;0;31. 1. 2027;
+7;3+1;Nájemník G;22800;22300;5. 11. 2026;500;1000;1500;29. 2. 2028;předpis opraven 1. 12., nájemník zatím neví
+8;2+1;Nájemník H;17100;17600;4. 11. 2026;-500;0;-500;31. 12. 2026;
+Celkem;;;134400;127800;;6600;7600;14200;;
+Export ze správy domu 7. 12. 2026, splatnost předpisu do 5. dne měsíce. Cvičná data, smyšlené údaje.;;;;;;;;;;
