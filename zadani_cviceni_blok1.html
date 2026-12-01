@@ -33,6 +33,7 @@
   --text-tisk:#33404d;
   --akcent-tisk:#8A5200;
   --chlad-tisk:#1F5F8B;
+  --token-svetly-tisk:#E3E8ED;
   --font-primary:'Inter',Arial,sans-serif;
   --font-mono:'Courier New',monospace;
 }
@@ -56,8 +57,24 @@
   pre{background:#f4f6f8;border:1px solid #c9ced4;padding:.6rem .8rem;margin:0 0 1rem;white-space:pre-wrap;overflow-wrap:anywhere}
   pre code{background:none;padding:0}
   a{color:var(--chlad-tisk)}
+  .soubor{display:inline-flex;align-items:center;gap:.4em;max-width:100%;min-height:28px;padding:.05rem .6rem;margin:.1rem 0;
+    font:inherit;font-size:.9em;line-height:1.3;color:var(--tmavy);background:#fff4e0;border:1px solid var(--akcent-tisk);
+    border-radius:6px;text-decoration:none;cursor:pointer;vertical-align:middle;overflow-wrap:anywhere;text-align:left}
+  .soubor:hover{background:#ffe7bd}
+  .soubor:focus-visible,.stahnout:focus-visible{outline:3px solid var(--chlad-tisk);outline-offset:2px}
+  .soubor .ikona{flex:none}
+  .kopirovat .hotovo{display:none}
+  .kopirovat.ok .nazev{display:none}
+  .kopirovat.ok .hotovo{display:inline;font-weight:600}
+  .stahnout{display:inline-flex;align-items:center;min-height:28px;margin-left:.5rem;font-size:.85em;vertical-align:middle}
+  .txt-rucne{display:block;margin:.4rem 0}
+  .txt-rucne pre{margin:.3rem 0 0;max-height:16rem;overflow:auto}
+  @media (pointer:coarse),(max-width:640px){.soubor,.stahnout{min-height:40px}}
   @page{size:A4 portrait;margin:16mm}
-  @media print{main{max-width:none;padding:0;font-size:10.5pt}}
+  @media print{main{max-width:none;padding:0;font-size:10.5pt}
+    .soubor{min-height:0;padding:0 .3em;margin:0;background:none;border:0;border-bottom:1px dotted var(--akcent-tisk);border-radius:0;
+      font-size:inherit;font-family:Menlo,Consolas,monospace;color:var(--chlad-tisk)}
+    .soubor .ikona,.stahnout,.txt-rucne,template{display:none!important}}
 
   @media screen{
     body{background:var(--pozadi);color:var(--text-tlumeny)}
@@ -70,7 +87,11 @@
     code{background:rgba(255,255,255,.1)}
     pre{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)}
     a{color:var(--chlad)}
+    .soubor{color:var(--text);background:rgba(242,163,58,.16);border-color:var(--akcent)}
+    .soubor:hover{background:rgba(242,163,58,.3)}
+    .soubor:focus-visible,.stahnout:focus-visible{outline-color:var(--chlad)}
   }
+  @media print{.soubor{color:var(--chlad-tisk);background:none;border-color:var(--akcent-tisk)}}
 </style>
 </head>
 <body>
@@ -79,7 +100,7 @@
 <p>Cvičení k bloku 1 školení ChatGPT v realitní praxi. Pracuješ v prohlížeči na chatgpt.com, v tématu 7 v aplikaci ChatGPT v mobilu.</p>
 <h2>Než začneš</h2>
 <p>Všechna data jsou smyšlená, i kancelář Ukázkové reality Plzeň, byty, nájemníci a smlouva. Do cvičení nevkládej nic o skutečném klientovi nebo nájemníkovi.</p>
-<p>Soubory stáhni ze stránky školení, odkaz a QR kód jsou v taháku. Když stránka nejde, má je lektor na USB disku.</p>
+<p>Soubory stáhneš nebo zkopíruješ kliknutím na název přímo v zadání. Zadání je na stránce školení, odkaz a QR kód jsou v taháku. Když stránka nejde, má soubory lektor na USB disku.</p>
 <p>Pravidla na sdíleném účtu:</p>
 <ol>
 <li>Na jedno cvičení nejvýš tři zprávy: zadání a dvě úpravy. Pak výsledek ukaž a jde se dál.</li>
@@ -92,7 +113,7 @@
 <h2>Téma 1: Jak ChatGPT pracuje a kde si vymýšlí</h2>
 <p>Sleduješ ukázku lektora, sám nic neposíláš.</p>
 <p>Cíl: uvidíš, jak se liší odpověď na cenu bytu bez podkladů a s podklady.</p>
-<p>Lektor se ChatGPT zeptá, kolik stojí byt 3+1 na Borech. Pak stejnou otázku položí znovu a přiloží export z oceňovacího nástroje <code>oceneni_bory.pdf</code>.</p>
+<p>Lektor se ChatGPT zeptá, kolik stojí byt 3+1 na Borech. Pak stejnou otázku položí znovu a přiloží export z oceňovacího nástroje <a class="soubor" href="oceneni_bory.pdf" download><svg class="ikona" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>oceneni_bory.pdf</span></a>. Kliknutím na název si ho stáhneš.</p>
 <p>Všímej si:</p>
 <ol>
 <li>Uvádí ChatGPT v první odpovědi, odkud má čísla?</li>
@@ -101,15 +122,53 @@
 <h2>Téma 2: Dobré zadání na inzerátu bytu</h2>
 <p>Téma má 30 minut, na cvičení asi 15.</p>
 <p>Cíl: porovnáš inzerát z holého zadání s inzerátem z dobrého zadání a jeden z nich upravíš.</p>
-<p>Soubory: <code>podklady_byt_bory.pdf</code>, <code>zadani_inzerat_hole.txt</code>, <code>zadani_inzerat_dobre.txt</code>.</p>
+<p>Soubory: <a class="soubor" href="podklady_byt_bory.pdf" download><svg class="ikona" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>podklady_byt_bory.pdf</span></a>, <span class="soubor-txt"><button type="button" class="soubor kopirovat" data-soubor="zadani_inzerat_hole.txt" aria-label="Zkopírovat obsah souboru zadani_inzerat_hole.txt do schránky"><svg class="ikona" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="nazev">zadani_inzerat_hole.txt</span><span class="hotovo" role="status">Zkopírováno</span></button><a class="stahnout" href="zadani_inzerat_hole.txt" download>stáhnout</a><template data-txt="zadani_inzerat_hole.txt">Napiš inzerát na prodej bytu 3+1 v Plzni na Borech.
+</template></span>, <span class="soubor-txt"><button type="button" class="soubor kopirovat" data-soubor="zadani_inzerat_dobre.txt" aria-label="Zkopírovat obsah souboru zadani_inzerat_dobre.txt do schránky"><svg class="ikona" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="nazev">zadani_inzerat_dobre.txt</span><span class="hotovo" role="status">Zkopírováno</span></button><a class="stahnout" href="zadani_inzerat_dobre.txt" download>stáhnout</a><template data-txt="zadani_inzerat_dobre.txt">Jsi realitní makléř v Plzni a píšeš inzeráty na prodej bytů pro realitní portály.
+
+Podklady: v příloze je PDF s podklady k bytu 3+1, Plzeň 3, Bory (údaje z listu vlastnictví, byt a dům, vybavení, vady, poznámky z prohlídky, okolí). Používej jen údaje z přílohy. Co v ní není, nedomýšlej.
+
+Postup:
+1. Z podkladů si vypiš fakta, která do inzerátu patří.
+2. Napiš inzerát.
+3. Inzerát zkontroluj proti podkladům.
+
+Formát:
+- Nadpis do 60 znaků s dispozicí, podlahovou plochou a čtvrtí.
+- Text 120 až 180 slov ve třech krátkých odstavcích: byt, dům, okolí.
+- Pod textem řádek s parametry: dispozice, podlahová plocha, lodžie, podlaží, cena, měsíční platby do SVJ.
+- Vykej, piš věcně, bez superlativů a bez vykřičníků.
+- Stav koupelny a jádra popiš pravdivě. Ostatní vady z prohlídky do inzerátu nedávej, vypiš je pod inzerát jako body, které proberu s majitelem.
+- Kontakt: Petr Vzorový, Ukázkové reality Plzeň, cvičná kancelář.
+
+Kontrola: na konec dej tabulku se dvěma sloupci. V prvním každé číslo a každý údaj z inzerátu, ve druhém, kde je v podkladech. Co v podkladech nenajdeš, označ „chybí v podkladech“.
+</template></span>.</p>
 <p>Strop: tři zprávy.</p>
 <p>Kroky:</p>
 <ol>
 <li>Otevři nový chat.</li>
-<li>Zkopíruj text ze <code>zadani_inzerat_hole.txt</code> a odešli ho. Nic nepřikládej. To je zpráva 1.</li>
+<li>Klikni na <span class="soubor-txt"><button type="button" class="soubor kopirovat" data-soubor="zadani_inzerat_hole.txt" aria-label="Zkopírovat obsah souboru zadani_inzerat_hole.txt do schránky"><svg class="ikona" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="nazev">zadani_inzerat_hole.txt</span><span class="hotovo" role="status">Zkopírováno</span></button><a class="stahnout" href="zadani_inzerat_hole.txt" download>stáhnout</a><template data-txt="zadani_inzerat_hole.txt">Napiš inzerát na prodej bytu 3+1 v Plzni na Borech.
+</template></span>, text se zkopíruje. Vlož ho do zprávy a odešli. Nic nepřikládej. To je zpráva 1.</li>
 <li>Najdi v inzerátu údaje, které ChatGPT doplnil sám, a tři si zapiš na papír.</li>
-<li>Otevři další nový chat. Přilož <code>podklady_byt_bory.pdf</code>: přetáhni ho do okna nebo použij „+“ v poli zprávy.</li>
-<li>Zkopíruj celý text ze <code>zadani_inzerat_dobre.txt</code> a odešli ho. To je zpráva 2.</li>
+<li>Otevři další nový chat. Klikni na <a class="soubor" href="podklady_byt_bory.pdf" download><svg class="ikona" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>podklady_byt_bory.pdf</span></a>, PDF se stáhne. Přilož ho: přetáhni ho do okna nebo použij „+“ v poli zprávy.</li>
+<li>Klikni na <span class="soubor-txt"><button type="button" class="soubor kopirovat" data-soubor="zadani_inzerat_dobre.txt" aria-label="Zkopírovat obsah souboru zadani_inzerat_dobre.txt do schránky"><svg class="ikona" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="nazev">zadani_inzerat_dobre.txt</span><span class="hotovo" role="status">Zkopírováno</span></button><a class="stahnout" href="zadani_inzerat_dobre.txt" download>stáhnout</a><template data-txt="zadani_inzerat_dobre.txt">Jsi realitní makléř v Plzni a píšeš inzeráty na prodej bytů pro realitní portály.
+
+Podklady: v příloze je PDF s podklady k bytu 3+1, Plzeň 3, Bory (údaje z listu vlastnictví, byt a dům, vybavení, vady, poznámky z prohlídky, okolí). Používej jen údaje z přílohy. Co v ní není, nedomýšlej.
+
+Postup:
+1. Z podkladů si vypiš fakta, která do inzerátu patří.
+2. Napiš inzerát.
+3. Inzerát zkontroluj proti podkladům.
+
+Formát:
+- Nadpis do 60 znaků s dispozicí, podlahovou plochou a čtvrtí.
+- Text 120 až 180 slov ve třech krátkých odstavcích: byt, dům, okolí.
+- Pod textem řádek s parametry: dispozice, podlahová plocha, lodžie, podlaží, cena, měsíční platby do SVJ.
+- Vykej, piš věcně, bez superlativů a bez vykřičníků.
+- Stav koupelny a jádra popiš pravdivě. Ostatní vady z prohlídky do inzerátu nedávej, vypiš je pod inzerát jako body, které proberu s majitelem.
+- Kontakt: Petr Vzorový, Ukázkové reality Plzeň, cvičná kancelář.
+
+Kontrola: na konec dej tabulku se dvěma sloupci. V prvním každé číslo a každý údaj z inzerátu, ve druhém, kde je v podkladech. Co v podkladech nenajdeš, označ „chybí v podkladech“.
+</template></span>, vlož text do zprávy a odešli. To je zpráva 2.</li>
 <li>Porovnej oba inzeráty. Který bys dal na portál a proč?</li>
 <li>Napiš jednu úpravu k druhému inzerátu, třeba „zkrať text na 100 slov“ nebo „přidej větu o parkování“. To je zpráva 3.</li>
 </ol>
@@ -134,11 +193,101 @@
 <h2>Téma 4: Projekty a vlastní instrukce</h2>
 <p>Téma má 25 minut, na cvičení asi 10.</p>
 <p>Cíl: napíšeš první zprávu v projektu Školení a ověříš, že ChatGPT drží instrukce projektu.</p>
-<p>Soubory: <code>instrukce_projektu.txt</code>.</p>
+<p>Soubory: <span class="soubor-txt"><button type="button" class="soubor kopirovat" data-soubor="instrukce_projektu.txt" aria-label="Zkopírovat obsah souboru instrukce_projektu.txt do schránky"><svg class="ikona" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="nazev">instrukce_projektu.txt</span><span class="hotovo" role="status">Zkopírováno</span></button><a class="stahnout" href="instrukce_projektu.txt" download>stáhnout</a><template data-txt="instrukce_projektu.txt">Instrukce ke zkopírování, téma 4 bloku 1.
+Každý oddíl začíná řádkem ===== a názvem. Kopíruj jen text pod názvem, bez řádku =====.
+Vlastní instrukce účtu se vkládají v Nastavení, Personalizace. Instrukce projektu v nastavení projektu (Project settings), zakládá se s pamětí jen pro projekt (project-only).
+Instrukce účtu i projektů mění na sdíleném účtu jen jeden člověk, na pokyn lektora.
+
+===== Vlastní instrukce účtu
+
+Pracuješ pro malou realitní kancelář v Plzni. Kancelář dělá prodej, pronájem a správu nemovitostí.
+Piš česky, věcně a krátkými větami. Klientům, zájemcům a nájemníkům vykej.
+Čísla, ceny, plochy, termíny a právní náležitosti označ jako „k ověření“, pokud je nemáš z podkladu, který jsem ti dal.
+Nic nedomýšlej. Když údaj chybí, napiš, že chybí, a zeptej se.
+Tento účet používá víc lidí. Neoslovuj uživatele jménem a nic o něm nepředpokládej.
+Osobní údaje klientů a nájemníků nechci. Když je v textu najdeš (jméno s adresou, rodné číslo, číslo účtu, číslo dokladu), upozorni mě na to a dál s nimi nepracuj.
+
+===== Projekt Prodej
+
+Projekt je pro prodej bytů a domů: inzeráty, odpovědi zájemcům, podklady pro majitele, příprava prohlídek a zápisy z nich.
+Fakta o nemovitosti ber jen ze souborů a podkladů, které dostaneš. Plochu vždy uveď s tím, co zahrnuje (podlahová plocha, lodžie, balkon, sklep).
+Cenu nepočítej ani neodhaduj sám. Když se ptám na cenu, pracuj jen se srovnatelnými nabídkami a ocenění z podkladů a napiš, odkud které číslo je.
+Inzerát piš věcně, bez superlativů a vykřičníků. Vady, které kupující uvidí na prohlídce, nezamlčuj.
+Na konec každého výstupu pro klienta dej řádek „K ověření:“ a vyjmenuj čísla a údaje, které musí makléř zkontrolovat.
+
+===== Projekt Pronájem
+
+Projekt je pro pronájem bytů: inzeráty k pronájmu, odpovědi zájemcům, porovnání zájemců a kontrola nájemních smluv podle naší šablony.
+Zájemce označuj písmeny (zájemce A, B, C), jména ani kontakty nepotřebuješ.
+U nájemní smlouvy jen porovnávej s naší šablonou a vypiš, co chybí nebo se liší. Právní posouzení nedělej, napiš, co má projít právník.
+Výši nájemného, záloh a jistoty ber jen z podkladů. Jistotu nad tři měsíční nájmy označ jako chybu.
+Na konec každého výstupu dej řádek „K ověření:“ s čísly a termíny.
+
+===== Projekt Správa
+
+Projekt je pro správu domů: maily nájemníkům (upomínky, oznámení o opravách a odečtech), přehledy závad a úkolů, předávací protokoly a tabulky nájmů.
+Nájemníky označuj číslem jednotky nebo písmenem (jednotka 5, nájemník E). Jména, rodná čísla a čísla účtů do chatu nepatří.
+U tabulek nejdřív zkontroluj součty, duplicitní řádky a chybějící hodnoty a napiš, co nesedí. Teprve potom počítej.
+Upomínku piš zdvořile a věcně: částka, za které měsíce, do kdy zaplatit. Nevyhrožuj a nepiš právní důsledky, ty doplní správce.
+Na konec každého výstupu dej řádek „K ověření:“ s částkami a termíny.
+
+===== Projekt Školení
+
+Projekt je na cvičení ze školení ChatGPT. Všechna data jsou cvičná a smyšlená, kancelář se jmenuje Ukázkové reality Plzeň.
+Piš česky a krátce. Klientům a zájemcům vykej.
+Výstupy pro klienty podepisuj: Ukázkové reality Plzeň, cvičná kancelář.
+Údaje ber jen ze zadání a z přiložených souborů. Co v nich není, nedomýšlej a napiš, že to chybí.
+Na konec každé odpovědi dej řádek „K ověření:“ a vyjmenuj čísla, termíny a údaje, které musí člověk zkontrolovat.
+</template></span>.</p>
 <p>Strop: dvě zprávy.</p>
 <p>Kroky:</p>
 <ol>
-<li>Jeden z vás na pokyn lektora založí projekty Prodej, Pronájem, Správa a Školení a vloží do nich instrukce ze souboru <code>instrukce_projektu.txt</code>. Ostatní sledují a nic nezakládají.</li>
+<li>Jeden z vás na pokyn lektora založí projekty Prodej, Pronájem, Správa a Školení a vloží do nich instrukce ze souboru <span class="soubor-txt"><button type="button" class="soubor kopirovat" data-soubor="instrukce_projektu.txt" aria-label="Zkopírovat obsah souboru instrukce_projektu.txt do schránky"><svg class="ikona" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="nazev">instrukce_projektu.txt</span><span class="hotovo" role="status">Zkopírováno</span></button><a class="stahnout" href="instrukce_projektu.txt" download>stáhnout</a><template data-txt="instrukce_projektu.txt">Instrukce ke zkopírování, téma 4 bloku 1.
+Každý oddíl začíná řádkem ===== a názvem. Kopíruj jen text pod názvem, bez řádku =====.
+Vlastní instrukce účtu se vkládají v Nastavení, Personalizace. Instrukce projektu v nastavení projektu (Project settings), zakládá se s pamětí jen pro projekt (project-only).
+Instrukce účtu i projektů mění na sdíleném účtu jen jeden člověk, na pokyn lektora.
+
+===== Vlastní instrukce účtu
+
+Pracuješ pro malou realitní kancelář v Plzni. Kancelář dělá prodej, pronájem a správu nemovitostí.
+Piš česky, věcně a krátkými větami. Klientům, zájemcům a nájemníkům vykej.
+Čísla, ceny, plochy, termíny a právní náležitosti označ jako „k ověření“, pokud je nemáš z podkladu, který jsem ti dal.
+Nic nedomýšlej. Když údaj chybí, napiš, že chybí, a zeptej se.
+Tento účet používá víc lidí. Neoslovuj uživatele jménem a nic o něm nepředpokládej.
+Osobní údaje klientů a nájemníků nechci. Když je v textu najdeš (jméno s adresou, rodné číslo, číslo účtu, číslo dokladu), upozorni mě na to a dál s nimi nepracuj.
+
+===== Projekt Prodej
+
+Projekt je pro prodej bytů a domů: inzeráty, odpovědi zájemcům, podklady pro majitele, příprava prohlídek a zápisy z nich.
+Fakta o nemovitosti ber jen ze souborů a podkladů, které dostaneš. Plochu vždy uveď s tím, co zahrnuje (podlahová plocha, lodžie, balkon, sklep).
+Cenu nepočítej ani neodhaduj sám. Když se ptám na cenu, pracuj jen se srovnatelnými nabídkami a ocenění z podkladů a napiš, odkud které číslo je.
+Inzerát piš věcně, bez superlativů a vykřičníků. Vady, které kupující uvidí na prohlídce, nezamlčuj.
+Na konec každého výstupu pro klienta dej řádek „K ověření:“ a vyjmenuj čísla a údaje, které musí makléř zkontrolovat.
+
+===== Projekt Pronájem
+
+Projekt je pro pronájem bytů: inzeráty k pronájmu, odpovědi zájemcům, porovnání zájemců a kontrola nájemních smluv podle naší šablony.
+Zájemce označuj písmeny (zájemce A, B, C), jména ani kontakty nepotřebuješ.
+U nájemní smlouvy jen porovnávej s naší šablonou a vypiš, co chybí nebo se liší. Právní posouzení nedělej, napiš, co má projít právník.
+Výši nájemného, záloh a jistoty ber jen z podkladů. Jistotu nad tři měsíční nájmy označ jako chybu.
+Na konec každého výstupu dej řádek „K ověření:“ s čísly a termíny.
+
+===== Projekt Správa
+
+Projekt je pro správu domů: maily nájemníkům (upomínky, oznámení o opravách a odečtech), přehledy závad a úkolů, předávací protokoly a tabulky nájmů.
+Nájemníky označuj číslem jednotky nebo písmenem (jednotka 5, nájemník E). Jména, rodná čísla a čísla účtů do chatu nepatří.
+U tabulek nejdřív zkontroluj součty, duplicitní řádky a chybějící hodnoty a napiš, co nesedí. Teprve potom počítej.
+Upomínku piš zdvořile a věcně: částka, za které měsíce, do kdy zaplatit. Nevyhrožuj a nepiš právní důsledky, ty doplní správce.
+Na konec každého výstupu dej řádek „K ověření:“ s částkami a termíny.
+
+===== Projekt Školení
+
+Projekt je na cvičení ze školení ChatGPT. Všechna data jsou cvičná a smyšlená, kancelář se jmenuje Ukázkové reality Plzeň.
+Piš česky a krátce. Klientům a zájemcům vykej.
+Výstupy pro klienty podepisuj: Ukázkové reality Plzeň, cvičná kancelář.
+Údaje ber jen ze zadání a z přiložených souborů. Co v nich není, nedomýšlej a napiš, že to chybí.
+Na konec každé odpovědi dej řádek „K ověření:“ a vyjmenuj čísla, termíny a údaje, které musí člověk zkontrolovat.
+</template></span>. Ostatní sledují a nic nezakládají.</li>
 <li>Otevři projekt Školení a v něm nový chat.</li>
 <li><p>Zkopíruj tuhle zprávu a odešli ji. To je zpráva 1.</p>
 <pre><code>Zájemce o pronájem bytu 2+kk, Plzeň 1, Lochotín, se mailem ptá, jestli může mít v bytě malého psa a kdy je možná prohlídka.
@@ -159,18 +308,18 @@ Napiš mu krátkou odpověď.</code></pre></li>
 <h2>Téma 5: Práce se soubory</h2>
 <p>Téma má 25 minut, na cvičení asi 12.</p>
 <p>Cíl: přepíšeš ručně vyplněný předávací protokol z fotky do tabulky a najdeš místo, kde ChatGPT hádá.</p>
-<p>Soubory: <code>protokol_predani_lochotin.png</code>, pro rychlejší <code>najmy_doubravka.xlsx</code>.</p>
+<p>Soubory: <a class="soubor" href="protokol_predani_lochotin.png" download><svg class="ikona" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>protokol_predani_lochotin.png</span></a>, pro rychlejší <a class="soubor" href="najmy_doubravka.xlsx" download><svg class="ikona" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>najmy_doubravka.xlsx</span></a>.</p>
 <p>Strop: tři zprávy.</p>
-<p>Nejdřív lektor ukáže na svém účtu, co ChatGPT vyčte z PDF ocenění <code>oceneni_bory.pdf</code>. Pak pracuješ sám:</p>
+<p>Nejdřív lektor ukáže na svém účtu, co ChatGPT vyčte z PDF ocenění <a class="soubor" href="oceneni_bory.pdf" download><svg class="ikona" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>oceneni_bory.pdf</span></a>. Pak pracuješ sám. Soubor stáhneš kliknutím na název a do chatu ho přiložíš přes „+“ v poli zprávy.</p>
 <ol>
 <li>Otevři projekt Školení a v něm nový chat.</li>
-<li>Přilož <code>protokol_predani_lochotin.png</code> a napiš: „Přepiš z fotky předávacího protokolu do tabulky stavy měřidel, předané klíče a závady. Kde si nejsi jistý, co je napsané, napiš to a nehádej.“ To je zpráva 1.</li>
+<li>Přilož <a class="soubor" href="protokol_predani_lochotin.png" download><svg class="ikona" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>protokol_predani_lochotin.png</span></a> a napiš: „Přepiš z fotky předávacího protokolu do tabulky stavy měřidel, předané klíče a závady. Kde si nejsi jistý, co je napsané, napiš to a nehádej.“ To je zpráva 1.</li>
 <li>Porovnej tabulku s obrázkem, řádek po řádku. Hlavně čísla měřidel a jejich stavy.</li>
 <li>Když najdeš chybu, napiš ChatGPT konkrétně, co je špatně. To je zpráva 2.</li>
 </ol>
 <p>Pro rychlejší, zpráva 3:</p>
 <ol>
-<li>Otevři nový chat v projektu Školení a přilož <code>najmy_doubravka.xlsx</code>.</li>
+<li>Otevři nový chat v projektu Školení a přilož <a class="soubor" href="najmy_doubravka.xlsx" download><svg class="ikona" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>najmy_doubravka.xlsx</span></a>.</li>
 <li>Napiš: „Kdo z nájemníků dluží a kolik? Než začneš počítat, zkontroluj součty a duplicitní řádky a napiš, co nesedí.“</li>
 <li>Součet dluhu si přepočítej sám v Excelu nebo na kalkulačce.</li>
 </ol>
@@ -185,11 +334,93 @@ Napiš mu krátkou odpověď.</code></pre></li>
 <h2>Téma 6: Osobní údaje a odpovědnost</h2>
 <p>Téma má 20 minut, na cvičení asi 10.</p>
 <p>Cíl: ručně anonymizuješ výňatek nájemní smlouvy a teprve potom ho necháš ChatGPT shrnout.</p>
-<p>Soubory: <code>smlouva_vynatek_k_anonymizaci.txt</code>.</p>
+<p>Soubory: <span class="soubor-txt"><button type="button" class="soubor kopirovat" data-soubor="smlouva_vynatek_k_anonymizaci.txt" aria-label="Zkopírovat obsah souboru smlouva_vynatek_k_anonymizaci.txt do schránky"><svg class="ikona" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="nazev">smlouva_vynatek_k_anonymizaci.txt</span><span class="hotovo" role="status">Zkopírováno</span></button><a class="stahnout" href="smlouva_vynatek_k_anonymizaci.txt" download>stáhnout</a><template data-txt="smlouva_vynatek_k_anonymizaci.txt">Cvičná data, smyšlené údaje. Všechna jména, data narození, rodná čísla, adresy, telefony, e-maily a čísla účtů jsou vymyšlené a nepatří žádné skutečné osobě.
+
+NÁJEMNÍ SMLOUVA K BYTU (výňatek)
+
+Smluvní strany
+
+Pronajímatel: Libor Smyšlený, nar. 31. 2. 1975, rodné číslo 750231/1236, bytem Smyšlená 7, 301 00 Plzeň, telefon +420 600 000 021, e-mail libor.smysleny@example.cz
+zastoupený na základě plné moci realitní kanceláří Ukázkové reality Plzeň
+
+Nájemce: Tereza Modelová, nar. 30. 2. 1992, rodné číslo 925230/4417, trvale bytem Vymyšlená 21, 301 00 Plzeň, telefon +420 600 000 022, e-mail tereza.modelova@example.cz
+
+Čl. I Předmět nájmu
+1. Pronajímatel je vlastníkem bytu č. 6 o dispozici 2+kk a podlahové ploše 54 m² ve 2. podlaží domu v ulici Modelová, Plzeň 1, Lochotín. K bytu patří sklep.
+2. Pronajímatel přenechává nájemci byt k dočasnému užívání k bydlení. Nájemce bude byt užívat sám.
+
+Čl. II Doba nájmu
+1. Nájem se sjednává na dobu určitou od 1. 12. 2026 do 30. 11. 2027.
+2. Byt se nájemci předá 30. 11. 2026, o předání se sepíše předávací protokol.
+
+Čl. III Nájemné a úhrada za služby
+1. Nájemné činí 15 900 Kč měsíčně.
+2. Zálohy na služby (teplo, teplá a studená voda, úklid a osvětlení společných prostor) činí 3 600 Kč měsíčně. Vyúčtování záloh provede pronajímatel jednou ročně do 30. dubna následujícího roku.
+3. Nájemné a zálohy, celkem 19 500 Kč, platí nájemce vždy do 5. dne kalendářního měsíce, za který se platí, na účet pronajímatele č. 2001234567/0000, variabilní symbol 7502311236.
+4. Elektřinu si nájemce hradí sám podle smlouvy s dodavatelem.
+
+Čl. IV Jistota
+1. Nájemce složí při podpisu smlouvy jistotu 31 800 Kč na účet pronajímatele uvedený v čl. III.
+2. Pronajímatel jistotu vrátí po skončení nájmu na účet nájemce č. 1987654321/0000, po odečtení případných dluhů nájemce.
+
+Čl. V Práva a povinnosti
+1. Nájemce hradí drobné opravy a běžnou údržbu bytu podle nařízení vlády č. 308/2015 Sb.
+2. Chovat v bytě zvíře může nájemce jen s předchozím písemným souhlasem pronajímatele.
+3. Stavební úpravy bytu může nájemce dělat jen s písemným souhlasem pronajímatele.
+
+Čl. VI Doručování
+1. Písemnosti se doručují na adresy uvedené v záhlaví smlouvy. Nájemce souhlasí s doručováním na e-mail tereza.modelova@example.cz, pronajímatel na e-mail libor.smysleny@example.cz.
+
+V Plzni dne 27. 11. 2026
+
+Libor Smyšlený, pronajímatel                Tereza Modelová, nájemce
+(podpis)                                    (podpis)
+</template></span>.</p>
 <p>Strop: dvě zprávy.</p>
 <p>Kroky:</p>
 <ol>
-<li>Otevři <code>smlouva_vynatek_k_anonymizaci.txt</code> v Poznámkovém bloku nebo v TextEditu.</li>
+<li>Klikni na <span class="soubor-txt"><button type="button" class="soubor kopirovat" data-soubor="smlouva_vynatek_k_anonymizaci.txt" aria-label="Zkopírovat obsah souboru smlouva_vynatek_k_anonymizaci.txt do schránky"><svg class="ikona" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="nazev">smlouva_vynatek_k_anonymizaci.txt</span><span class="hotovo" role="status">Zkopírováno</span></button><a class="stahnout" href="smlouva_vynatek_k_anonymizaci.txt" download>stáhnout</a><template data-txt="smlouva_vynatek_k_anonymizaci.txt">Cvičná data, smyšlené údaje. Všechna jména, data narození, rodná čísla, adresy, telefony, e-maily a čísla účtů jsou vymyšlené a nepatří žádné skutečné osobě.
+
+NÁJEMNÍ SMLOUVA K BYTU (výňatek)
+
+Smluvní strany
+
+Pronajímatel: Libor Smyšlený, nar. 31. 2. 1975, rodné číslo 750231/1236, bytem Smyšlená 7, 301 00 Plzeň, telefon +420 600 000 021, e-mail libor.smysleny@example.cz
+zastoupený na základě plné moci realitní kanceláří Ukázkové reality Plzeň
+
+Nájemce: Tereza Modelová, nar. 30. 2. 1992, rodné číslo 925230/4417, trvale bytem Vymyšlená 21, 301 00 Plzeň, telefon +420 600 000 022, e-mail tereza.modelova@example.cz
+
+Čl. I Předmět nájmu
+1. Pronajímatel je vlastníkem bytu č. 6 o dispozici 2+kk a podlahové ploše 54 m² ve 2. podlaží domu v ulici Modelová, Plzeň 1, Lochotín. K bytu patří sklep.
+2. Pronajímatel přenechává nájemci byt k dočasnému užívání k bydlení. Nájemce bude byt užívat sám.
+
+Čl. II Doba nájmu
+1. Nájem se sjednává na dobu určitou od 1. 12. 2026 do 30. 11. 2027.
+2. Byt se nájemci předá 30. 11. 2026, o předání se sepíše předávací protokol.
+
+Čl. III Nájemné a úhrada za služby
+1. Nájemné činí 15 900 Kč měsíčně.
+2. Zálohy na služby (teplo, teplá a studená voda, úklid a osvětlení společných prostor) činí 3 600 Kč měsíčně. Vyúčtování záloh provede pronajímatel jednou ročně do 30. dubna následujícího roku.
+3. Nájemné a zálohy, celkem 19 500 Kč, platí nájemce vždy do 5. dne kalendářního měsíce, za který se platí, na účet pronajímatele č. 2001234567/0000, variabilní symbol 7502311236.
+4. Elektřinu si nájemce hradí sám podle smlouvy s dodavatelem.
+
+Čl. IV Jistota
+1. Nájemce složí při podpisu smlouvy jistotu 31 800 Kč na účet pronajímatele uvedený v čl. III.
+2. Pronajímatel jistotu vrátí po skončení nájmu na účet nájemce č. 1987654321/0000, po odečtení případných dluhů nájemce.
+
+Čl. V Práva a povinnosti
+1. Nájemce hradí drobné opravy a běžnou údržbu bytu podle nařízení vlády č. 308/2015 Sb.
+2. Chovat v bytě zvíře může nájemce jen s předchozím písemným souhlasem pronajímatele.
+3. Stavební úpravy bytu může nájemce dělat jen s písemným souhlasem pronajímatele.
+
+Čl. VI Doručování
+1. Písemnosti se doručují na adresy uvedené v záhlaví smlouvy. Nájemce souhlasí s doručováním na e-mail tereza.modelova@example.cz, pronajímatel na e-mail libor.smysleny@example.cz.
+
+V Plzni dne 27. 11. 2026
+
+Libor Smyšlený, pronajímatel                Tereza Modelová, nájemce
+(podpis)                                    (podpis)
+</template></span>, text se zkopíruje. Vlož ho do Poznámkového bloku nebo do TextEditu.</li>
 <li>Přepiš osobní údaje na zástupné značky: jména na [pronajímatel] a [nájemce], datum narození a rodné číslo smaž, adresu na [adresa], telefon na [telefon], e-mail na [e-mail], číslo účtu na [účet].</li>
 <li>Projdi text ještě jednou od začátku do konce, i podpisy a článek o doručování. Hledej i čísla, ze kterých se dá někoho poznat.</li>
 <li>Ukaž text sousedovi. Najde něco, co jsi přehlédl?</li>
@@ -206,13 +437,33 @@ Napiš mu krátkou odpověď.</code></pre></li>
 <h2>Téma 7: Mobil a hlas</h2>
 <p>Téma má 10 minut, na cvičení asi 6.</p>
 <p>Cíl: z nadiktovaných poznámek po prohlídce dostaneš zápis a seznam úkolů.</p>
-<p>Soubory: <code>poznamky_prohlidka_diktat.txt</code>, vytištěný předávací protokol.</p>
+<p>Soubory: <span class="soubor-txt"><button type="button" class="soubor kopirovat" data-soubor="poznamky_prohlidka_diktat.txt" aria-label="Zkopírovat obsah souboru poznamky_prohlidka_diktat.txt do schránky"><svg class="ikona" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="nazev">poznamky_prohlidka_diktat.txt</span><span class="hotovo" role="status">Zkopírováno</span></button><a class="stahnout" href="poznamky_prohlidka_diktat.txt" download>stáhnout</a><template data-txt="poznamky_prohlidka_diktat.txt">Cvičná data, smyšlené údaje. Tenhle text si po „prohlídce“ přečti nahlas do mobilu, jako bys diktoval poznámky.
+
+Poznámky po prohlídce, byt 3+1 na Borech, ulice Ukázková.
+Dneska odpoledne prohlídka s párem, mají malé dítě, hypotéku mají předschválenou.
+Líbila se jim lodžie a že je to ve čtvrtém patře s výtahem.
+Vadí jim koupelna v původním jádru, počítají tak se dvěma sty tisíci na rekonstrukci.
+Ptali se na fond oprav a jestli SVJ něco chystá. Řekl jsem jim o stoupačkách v sedmadvacátém, poslat jim zápis ze schůze SVJ.
+Chtějí přijít ještě jednou v sobotu v deset, i s jejím tátou.
+Naznačili, že by nabídli zhruba o dvě stě tisíc míň. Zjistit od majitele, kam až půjde.
+Do pátku jim poslat energetický štítek a půdorys.
+</template></span>, vytištěný předávací protokol.</p>
 <p>Strop: dvě zprávy.</p>
 <p>Kroky:</p>
 <ol>
 <li>Otevři aplikaci ChatGPT v mobilu, projekt Školení a nový chat.</li>
 <li>Zapni hlasový režim Live. Když nejde, diktuj mikrofonem na klávesnici mobilu.</li>
-<li>Přečti nahlas poznámky ze <code>poznamky_prohlidka_diktat.txt</code>, první řádek vynech. Na konec řekni: „Udělej z toho zápis z prohlídky a seznam úkolů s termíny.“ To je zpráva 1.</li>
+<li>Na notebooku klikni na <span class="soubor-txt"><button type="button" class="soubor kopirovat" data-soubor="poznamky_prohlidka_diktat.txt" aria-label="Zkopírovat obsah souboru poznamky_prohlidka_diktat.txt do schránky"><svg class="ikona" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="nazev">poznamky_prohlidka_diktat.txt</span><span class="hotovo" role="status">Zkopírováno</span></button><a class="stahnout" href="poznamky_prohlidka_diktat.txt" download>stáhnout</a><template data-txt="poznamky_prohlidka_diktat.txt">Cvičná data, smyšlené údaje. Tenhle text si po „prohlídce“ přečti nahlas do mobilu, jako bys diktoval poznámky.
+
+Poznámky po prohlídce, byt 3+1 na Borech, ulice Ukázková.
+Dneska odpoledne prohlídka s párem, mají malé dítě, hypotéku mají předschválenou.
+Líbila se jim lodžie a že je to ve čtvrtém patře s výtahem.
+Vadí jim koupelna v původním jádru, počítají tak se dvěma sty tisíci na rekonstrukci.
+Ptali se na fond oprav a jestli SVJ něco chystá. Řekl jsem jim o stoupačkách v sedmadvacátém, poslat jim zápis ze schůze SVJ.
+Chtějí přijít ještě jednou v sobotu v deset, i s jejím tátou.
+Naznačili, že by nabídli zhruba o dvě stě tisíc míň. Zjistit od majitele, kam až půjde.
+Do pátku jim poslat energetický štítek a půdorys.
+</template></span> a text vlož do Poznámkového bloku nebo do TextEditu. Přečti poznámky nahlas do mobilu, první řádek vynech. Na konec řekni: „Udělej z toho zápis z prohlídky a seznam úkolů s termíny.“ To je zpráva 1.</li>
 <li>Kdo stihne: otevři v projektu Školení další nový chat, vyfoť mobilem vytištěný předávací protokol a pošli fotku s větou „Vypiš stavy měřidel.“ To je zpráva 2.</li>
 </ol>
 <p>Co ověřit:</p>
@@ -223,5 +474,52 @@ Napiš mu krátkou odpověď.</code></pre></li>
 <li>U fotky z mobilu: stejná kontrola jako v tématu 5, hlavně stav studené vody.</li>
 </ol>
 </main>
+<script>
+(function(){
+  function obsah(n){
+    var t=document.querySelector('template[data-txt="'+n+'"]');
+    return t?(t.content?t.content.textContent:t.textContent):'';
+  }
+  function zaloha(text){
+    var a=document.createElement('textarea'),ok=false;
+    a.value=text;a.setAttribute('readonly','');a.setAttribute('aria-hidden','true');
+    a.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+    document.body.appendChild(a);
+    try{a.focus();a.select();a.setSelectionRange(0,text.length);ok=document.execCommand('copy');}catch(e){ok=false;}
+    document.body.removeChild(a);
+    return ok;
+  }
+  function kopiruj(text){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      try{return navigator.clipboard.writeText(text).then(function(){return true;},function(){return zaloha(text);});}
+      catch(e){return Promise.resolve(zaloha(text));}
+    }
+    return Promise.resolve(zaloha(text));
+  }
+  function rucne(tlacitko,text){
+    var obal=tlacitko.parentNode,blok=obal.querySelector('.txt-rucne');
+    if(!blok){
+      blok=document.createElement('span');blok.className='txt-rucne';
+      var h=document.createElement('span');h.textContent='Kopírování nevyšlo. Označ text a zkopíruj ho ručně.';
+      var pre=document.createElement('pre');pre.tabIndex=0;pre.textContent=text;
+      blok.appendChild(h);blok.appendChild(pre);obal.appendChild(blok);
+    }
+    blok.hidden=false;
+    var pre2=blok.querySelector('pre'),r=document.createRange();
+    r.selectNodeContents(pre2);var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button.kopirovat'):null;
+    if(!b)return;
+    var text=obsah(b.getAttribute('data-soubor'));
+    kopiruj(text).then(function(ok){
+      if(!ok){rucne(b,text);return;}
+      b.classList.add('ok');
+      clearTimeout(b._casovac);
+      b._casovac=setTimeout(function(){b.classList.remove('ok');},2000);
+    });
+  });
+})();
+</script>
 </body>
 </html>

@@ -36,6 +36,7 @@
   --text-tisk:#33404d;
   --akcent-tisk:#8A5200;
   --chlad-tisk:#1F5F8B;
+  --token-svetly-tisk:#E3E8ED;
   --font-primary:'Inter',Arial,sans-serif;
   --font-mono:'Courier New',monospace;
 }
@@ -128,6 +129,52 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .shot img{display:block;max-width:100%;max-height:62vh;height:auto}
 .shot figcaption{font-size:1.5vh;color:var(--text-tlumeny);padding:.8vh 1vw;background:var(--pozadi)}
 
+
+.tokeny,.veta-radek{--tok-f:min(4.4vh,2.7vw)}
+.tokeny{display:flex;flex-wrap:wrap;font-size:var(--tok-f);line-height:1.2;margin-top:3vh}
+.tok{display:inline-block;white-space:pre;font-size:var(--tok-f);font-weight:600;line-height:1.2;
+  padding:.28em .2em;border:2px solid;border-radius:.16em}
+.tok.tm{background:var(--panel);color:var(--text);border-color:var(--chlad)}
+.tok.sv{background:var(--text-tlumeny);color:var(--tmavy);border-color:var(--text-tlumeny)}
+[data-anim] .tok{opacity:0;transform:scale(.88);transition:opacity .16s ease, transform .16s ease}
+[data-anim] .tok.vid{opacity:1;transform:none}
+
+
+.veta-radek{display:flex;align-items:center;margin-top:3vh}
+.veta-radek .tokeny{flex:none;flex-wrap:nowrap;margin-top:0}
+.vetveni{flex:1;min-width:0;position:relative;padding-left:5vw}
+.fork{position:absolute;left:0;top:0;width:5vw;height:100%;overflow:visible}
+.vetev{fill:none;stroke:var(--chlad);stroke-width:2.5;vector-effect:non-scaling-stroke;
+  transition:opacity .3s ease, stroke .3s ease}
+.fork{clip-path:inset(-4px 100% -4px -4px);transition:clip-path .55s ease}
+.vetveni.on .fork{clip-path:inset(-4px -4px -4px -4px)}
+.vars{display:flex;flex-direction:column}
+.var{padding:.8vh 0;display:grid;grid-template-columns:8.6em 4.6em 1fr;align-items:center;font-size:calc(var(--tok-f)*.85);
+  opacity:0;transition:opacity .3s ease calc(.25s + var(--i)*.08s)}
+.vetveni.on .var{opacity:1}
+.var .tok{font-size:1em;justify-self:start}
+.var .pct{font-weight:600;font-variant-numeric:tabular-nums;color:var(--text);text-align:right;padding-right:.7em;white-space:nowrap}
+.var .pruh,.var .pokr{grid-column:3;grid-row:1}
+.pruh{height:.7em;background:rgba(255,255,255,.1);border-radius:.35em;overflow:hidden;transition:opacity .3s ease}
+.pruh i{display:block;height:100%;background:var(--chlad);border-radius:.35em;transition:background .3s ease}
+.pokr{display:flex;flex-wrap:nowrap;font-size:1em}
+.pokr .tok{font-size:1em}
+
+.vetveni:has(.pokr.on) .var:not(.vybrana){opacity:.35;transition-delay:0s}
+.vetveni:has(.pokr.on) .vetev:not(.vybrana){opacity:.25}
+.vetveni:has(.pokr.on) .vetev.vybrana{stroke:var(--akcent);stroke-width:4}
+.vetveni:has(.pokr.on) .var.vybrana .pct{color:var(--akcent)}
+.vetveni:has(.pokr.on) .var.vybrana .tok{border-color:var(--akcent)}
+.vetveni:has(.pokr.on) .var.vybrana .pruh{opacity:0}
+@media (prefers-reduced-motion:reduce){
+  .frag,[data-anim] .tok,.fork,.vetev,.var,.pruh{transition:none!important}
+}
+
+
+.qr-blok{margin-top:1.6vh}
+.frag:has(>.qr-blok)+.frag{margin-top:1.4vh}
+.qr-blok svg{display:block;width:min(34vh,40vw);height:min(34vh,40vw);border-radius:.8vh;background:#ffffff}
+
 .bar{
   position:fixed;bottom:0;left:0;right:0;height:5.4vh;
   display:flex;align-items:center;gap:1.4vw;padding:0 2vw;
@@ -156,6 +203,13 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   .card li{padding-left:4vw}
   .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
   th,td{padding:1.2vh 3vw}
+  .tokeny,.veta-radek{--tok-f:5.4vw}
+  .veta-radek{flex-direction:column;align-items:flex-start;gap:2vh}
+  .veta-radek .tokeny{flex-wrap:wrap}
+  .vetveni{width:100%}
+  .vetveni{padding-left:6vw}
+  .fork{width:6vw}
+  .var{grid-template-columns:7.4em 3.8em 1fr}
   .bar{height:auto;padding:1.2vh 4vw;flex-wrap:wrap;gap:1vh 3vw}
   .bar button{font-size:1.8vh;padding:.8vh 3vw}
   .bar .foot-text{font-size:1.6vh;white-space:normal}
@@ -183,6 +237,30 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   code{background:#eceff2}
   .frag{opacity:1!important;transform:none!important}
   .tbl-wrap{overflow:visible}
+  .qr-blok svg{width:48mm;height:48mm;border:1px solid #cfd6dc}
+  .tokeny,.veta-radek{--tok-f:7mm}
+  .tokeny{margin-top:5mm}
+  .veta-radek{flex-direction:row;align-items:center;margin-top:5mm;gap:0}
+  .veta-radek .tokeny{flex:none;flex-wrap:nowrap;margin-top:0}
+  .vetveni{flex:1;min-width:0;padding-left:14mm}
+  .fork{width:14mm}
+  .var{padding:1.2mm 0;grid-template-columns:8.6em 4.6em 1fr}
+  .var .pct{color:var(--tmavy)}
+  .tok.tm{background:var(--tmavy);color:#ffffff;border-color:var(--tmavy)}
+  .tok.sv{background:var(--token-svetly-tisk);color:var(--tmavy);border-color:#9aa6b2}
+  [data-anim] .tok{opacity:1!important;transform:none!important}
+  .var{opacity:1!important}
+  .var:not(.vybrana){opacity:.4!important}
+  .var .pct{color:var(--tmavy)}
+  .var.vybrana .pct{color:var(--akcent-tisk)}
+  .var.vybrana .tok{border-color:var(--akcent-tisk)}
+  .var.vybrana .pruh{opacity:0}
+  .pruh{background:#e1e6eb}
+  .pruh i{background:var(--chlad-tisk)}
+  .fork{clip-path:none!important}
+  .vetev{stroke:var(--chlad-tisk)}
+  .vetev:not(.vybrana){opacity:.3}
+  .vetev.vybrana{stroke:var(--akcent-tisk);stroke-width:4}
   .shot figure{max-height:120mm;border-color:#ccc}
   .shot img{max-height:120mm}
 }
@@ -209,13 +287,16 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <span class="kicker">Úvod</span><h2>Přihlášení v prohlížeči a v mobilu</h2>
 <ul class="body-list"><li>chatgpt.com v prohlížeči na notebooku</li><li>aplikace ChatGPT v mobilu</li><li>všude stejný společný účet</li><li>model ve výchozí volbě</li></ul>
 <div class="frag" data-frag="1"><p class="lede">Když přihlášení nejde, zvedněte ruku a pracujte zatím se sousedem.</p></div>
-<div class="frag" data-frag="2"><p class="lede">Stránka Hotovo, nebo pomoc v mobilu: https://erozaxx.github.io/ai-skoleni-chatgpt-reality/stav_blok1.html</p></div>
-<div class="frag" data-frag="2"><p class="lede">Zadejte křestní jméno.</p></div>
+<div class="frag" data-frag="2"><p class="lede">Stránka Hotovo, nebo pomoc: naskenujte QR kód mobilem a zadejte křestní jméno.</p></div>
+<div class="frag" data-frag="2"><div class="qr-blok"><svg viewBox="0 0 43 43" class="qr"><title>QR kód se stránkou Hotovo, nebo pomoc, blok 1</title><path fill="#fff" d="M0 0h43v43h-43z"/><path class="qrline" stroke="#1d232b" d="M3 3.5h7m1 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h3m1 0h7m-37 1h1m5 0h1m2 0h1m1 0h2m2 0h2m3 0h3m5 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m3 0h4m2 0h6m1 0h2m5 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h2m2 0h1m2 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h3m1 0h1m2 0h1m1 0h1m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h2m3 0h1m2 0h1m1 0h3m1 0h1m3 0h1m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h7m1 0h3m1 0h4m3 0h2m-29 1h1m3 0h1m1 0h3m2 0h5m2 0h1m4 0h2m2 0h7m2 0h1m-37 1h1m1 0h4m1 0h3m1 0h1m2 0h1m1 0h2m1 0h3m1 0h1m1 0h2m1 0h2m2 0h4m-35 1h1m2 0h3m1 0h4m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h4m5 0h1m-34 1h1m2 0h2m2 0h1m1 0h1m1 0h3m2 0h1m3 0h1m1 0h2m1 0h1m4 0h1m2 0h2m-35 1h3m2 0h5m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m3 0h4m1 0h4m-37 1h1m3 0h1m5 0h1m2 0h1m1 0h4m4 0h1m2 0h4m2 0h2m-34 1h2m2 0h1m1 0h2m2 0h3m2 0h2m1 0h1m1 0h4m2 0h10m-35 1h2m2 0h1m2 0h1m3 0h2m1 0h1m3 0h4m1 0h1m2 0h2m2 0h2m1 0h2m-36 1h2m1 0h1m1 0h3m2 0h2m1 0h1m2 0h1m3 0h1m2 0h1m3 0h2m1 0h1m2 0h4m-35 1h2m3 0h1m3 0h2m1 0h1m2 0h3m3 0h1m2 0h3m3 0h1m2 0h1m-35 1h1m1 0h1m1 0h3m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m3 0h1m1 0h1m1 0h1m1 0h1m-30 1h1m2 0h5m2 0h8m1 0h1m2 0h5m1 0h1m1 0h2m-35 1h2m1 0h1m1 0h1m3 0h5m1 0h3m1 0h5m3 0h4m2 0h1m-34 1h1m1 0h1m3 0h3m1 0h6m1 0h1m2 0h1m1 0h2m2 0h2m2 0h2m2 0h1m-30 1h1m1 0h1m5 0h2m1 0h1m2 0h1m2 0h1m1 0h3m2 0h5m-35 1h1m11 0h1m2 0h5m2 0h1m3 0h3m1 0h3m1 0h2m-35 1h1m1 0h2m1 0h2m2 0h1m2 0h1m4 0h1m3 0h1m1 0h1m4 0h3m1 0h2m1 0h1m-37 1h1m9 0h1m2 0h1m2 0h2m1 0h3m1 0h1m1 0h5m2 0h2m-32 1h1m2 0h2m1 0h1m3 0h2m2 0h3m1 0h4m2 0h3m1 0h1m3 0h1m-30 1h1m1 0h1m1 0h2m6 0h2m2 0h1m2 0h1m2 0h1m2 0h3m1 0h2m-36 1h2m1 0h1m2 0h3m1 0h4m1 0h1m1 0h1m1 0h3m1 0h2m3 0h5m1 0h3m-29 1h1m4 0h6m4 0h1m2 0h1m1 0h1m3 0h1m2 0h1m-36 1h7m1 0h3m1 0h1m1 0h3m1 0h1m1 0h6m2 0h1m1 0h1m1 0h1m-33 1h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m3 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h3m2 0h2m3 0h1m1 0h1m1 0h9m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h2m4 0h2m1 0h4m3 0h4m4 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h2m3 0h1m1 0h1m1 0h2m2 0h1m2 0h1m3 0h1m-35 1h1m5 0h1m4 0h1m1 0h9m1 0h1m5 0h1m2 0h1m1 0h2m-36 1h7m1 0h1m1 0h1m3 0h1m2 0h1m3 0h2m4 0h1m1 0h1m1 0h1m2 0h3"/></svg></div></div>
+<div class="frag" data-frag="2"><p class="lede">https://erozaxx.github.io/ai-skoleni-chatgpt-reality/stav_blok1.html</p></div>
 </section>
-<section id="s5" class="slide bg-a title-slide" data-fragments="1">
-<span class="kicker">Téma 1</span><h1>Jak ChatGPT odpovídá</h1>
-<p class="lede">Odpověď skládá slovo po slově podle toho, co v textech obvykle následuje.</p>
-<div class="frag" data-frag="1"><p class="lede">Bez podkladu doplní údaj, který zní věrohodně.</p></div>
+<section id="s5" class="slide bg-a" data-fragments="4">
+<span class="kicker">Téma 1</span><h2>Jak ChatGPT odpovídá</h2>
+<p class="lede">Odpověď skládá po kouscích slov, kterým se říká tokeny. Každý další kousek vybírá podle toho, co v textech obvykle následuje.</p>
+<div class="veta-radek"><div class="tokeny frag" data-frag="1" data-anim="tok"><span class="tok tm">Koč</span><span class="tok sv">ka</span><span class="tok tm"> sed</span><span class="tok sv">í</span><span class="tok tm"> na</span><span class="tok sv"> sto</span><span class="tok tm">le</span><span class="tok sv"> a</span></div><div class="vetveni frag" data-frag="2"><svg class="fork" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="vetev" pathLength="1" d="M0 50 C45 50 55 10.0 100 10.0"/><path class="vetev vybrana" pathLength="1" d="M0 50 C45 50 55 30.0 100 30.0"/><path class="vetev" pathLength="1" d="M0 50 C45 50 55 50.0 100 50.0"/><path class="vetev" pathLength="1" d="M0 50 C45 50 55 70.0 100 70.0"/><path class="vetev" pathLength="1" d="M0 50 C45 50 55 90.0 100 90.0"/></svg><div class="vars"><div class="var" style="--i:0"><span class="tok tm"> spí</span><span class="pct">38 %</span><span class="pruh"><i style="width:38%"></i></span></div><div class="var vybrana" style="--i:1"><span class="tok tm"> dívá</span><span class="pct">27 %</span><span class="pruh"><i style="width:27%"></i></span><span class="pokr" data-frag="3" data-anim="tok"><span class="tok sv"> se</span><span class="tok tm"> z</span><span class="tok sv"> ok</span><span class="tok tm">na</span><span class="tok sv">.</span></span></div><div class="var" style="--i:2"><span class="tok tm"> mňouká</span><span class="pct">14 %</span><span class="pruh"><i style="width:14%"></i></span></div><div class="var" style="--i:3"><span class="tok tm"> čeká</span><span class="pct">9 %</span><span class="pruh"><i style="width:9%"></i></span></div><div class="var" style="--i:4"><span class="tok tm"> něco jiného</span><span class="pct">12 %</span><span class="pruh"><i style="width:12%"></i></span></div></div></div></div>
+<div class="frag" data-frag="2"><p class="lede">Procenta jsou vymyšlená pro ukázku.</p></div>
+<div class="frag" data-frag="4"><p class="lede">Bez podkladu doplní údaj, který zní věrohodně.</p></div>
 </section>
 <section id="s6" class="slide bg-a" data-fragments="1">
 <span class="kicker">Téma 1, Jak ChatGPT pracuje</span><h2>Ukázky: cena bytu a jistota u nájmu</h2>
@@ -238,7 +319,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 </section>
 <section id="s10" class="slide bg-a" data-fragments="1">
 <span class="kicker">Téma 2, Dobré zadání</span><h2>Cvičení: dva inzeráty na stejný byt</h2>
-<ul class="body-list"><li>Nový chat. Pošlete text ze <code>zadani_inzerat_hole.txt</code>, nic nepřikládejte. Zpráva 1.</li><li>Další nový chat. Přiložte <code>podklady_byt_bory.pdf</code> a pošlete text ze <code>zadani_inzerat_dobre.txt</code>. Zpráva 2.</li><li>Jedna úprava druhého inzerátu, třeba <em>zkrať text na 100 slov</em>. Zpráva 3.</li><li>Chaty hned přejmenujte, třeba <em>AB inzerát 3+1 Bory</em>.</li></ul>
+<ul class="body-list"><li>Nový chat. V zadání klikněte na <code>zadani_inzerat_hole.txt</code>, text se zkopíruje. Vložte ho a pošlete, nic nepřikládejte. Zpráva 1.</li><li>Další nový chat. Kliknutím na <code>podklady_byt_bory.pdf</code> PDF stáhnete, přiložte ho a pošlete text ze <code>zadani_inzerat_dobre.txt</code>. Zpráva 2.</li><li>Jedna úprava druhého inzerátu, třeba <em>zkrať text na 100 slov</em>. Zpráva 3.</li><li>Chaty hned přejmenujte, třeba <em>AB inzerát 3+1 Bory</em>.</li></ul>
 <div class="frag" data-frag="1"><p class="lede"><span class="accent">Nejvýš tři zprávy.</span> Když máte hotovo, klikněte na stránce na Hotovo a porovnejte se sousedem, co dobré zadání změnilo. Nic dalšího neposílejte.</p></div>
 <div class="frag" data-frag="1"><p class="lede">Postup a co ověřit najdete v zadání cvičení, téma 2.</p></div>
 </section>
@@ -333,7 +414,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 </section>
 <section id="s28" class="slide bg-a" data-fragments="1">
 <span class="kicker">Téma 6, Osobní údaje</span><h2>Cvičení: anonymizace a přehled povinností</h2>
-<ul class="body-list"><li>Otevřete <code>smlouva_vynatek_k_anonymizaci.txt</code> v Poznámkovém bloku nebo v TextEditu.</li><li>Osobní údaje nahraďte značkami podle předchozího slidu. Projděte i podpisy.</li><li>Ukažte text sousedovi, ať najde, co jste přehlédli.</li><li>Projekt Školení, nový chat. Vložte anonymizovaný text a pošlete zprávu ze zadání cvičení, téma 6. Zpráva 1.</li><li>Výsledek porovnejte se smlouvou. Co ChatGPT přidal nebo vynechal, mu napište. Zpráva 2.</li></ul>
+<ul class="body-list"><li>Klikněte v zadání na <code>smlouva_vynatek_k_anonymizaci.txt</code> a text vložte do Poznámkového bloku nebo TextEditu.</li><li>Osobní údaje nahraďte značkami podle předchozího slidu. Projděte i podpisy.</li><li>Ukažte text sousedovi, ať najde, co jste přehlédli.</li><li>Projekt Školení, nový chat. Vložte anonymizovaný text a pošlete zprávu ze zadání cvičení, téma 6. Zpráva 1.</li><li>Výsledek porovnejte se smlouvou. Co ChatGPT přidal nebo vynechal, mu napište. Zpráva 2.</li></ul>
 <div class="frag" data-frag="1"><p class="lede"><span class="accent">Nejvýš dvě zprávy. Do ChatGPT jde jen anonymizovaný text.</span></p></div>
 <div class="frag" data-frag="1"><p class="lede">Když máte hotovo, klikněte na stránce na Hotovo.</p></div>
 </section>
@@ -398,10 +479,35 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     var n = parseInt(s.getAttribute('data-fragments') || '0', 10);
     return isNaN(n) || n < 0 ? 0 : n;
   }
-  function render(){
+  var klidny = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var KROK_TOKENU = 400;
+  function tokeny(el){ return Array.prototype.slice.call(el.querySelectorAll('.tok')); }
+  function zastav(el){
+    (el._casovace || []).forEach(clearTimeout);
+    el._casovace = [];
+  }
+  function schovej(el){
+    zastav(el);
+    tokeny(el).forEach(function(t){ t.classList.remove('vid'); });
+  }
+  function ukaz(el, animovat){
+    zastav(el);
+    var t = tokeny(el);
+    if(!animovat || klidny){ t.forEach(function(x){ x.classList.add('vid'); }); return; }
+    t.forEach(function(x){ x.classList.remove('vid'); });
+    t.forEach(function(x, k){
+      el._casovace.push(setTimeout(function(){ x.classList.add('vid'); }, 120 + k * KROK_TOKENU));
+    });
+  }
+  function render(krok){
     slides.forEach(function(s, k){ s.classList.toggle('on', k === i); });
     Array.prototype.forEach.call(slides[i].querySelectorAll('[data-frag]'), function(el){
-      el.classList.toggle('on', parseInt(el.getAttribute('data-frag'), 10) <= frag);
+      var ma = parseInt(el.getAttribute('data-frag'), 10) <= frag, bylo = el.classList.contains('on');
+      el.classList.toggle('on', ma);
+      if(el.hasAttribute('data-anim')){
+        if(!ma) schovej(el);
+        else if(!bylo || !el._casovace) ukaz(el, krok === true && !bylo);
+      }
     });
     document.getElementById('cur').textContent = i + 1;
     var t = fragTotal(slides[i]);
@@ -416,7 +522,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   }
   function go(d){
     if(d > 0){
-      if(frag < fragTotal(slides[i])){ frag++; render(); }
+      if(frag < fragTotal(slides[i])){ frag++; render(true); }
       else if(i < slides.length - 1){ goTo(i + 1, 0); }
     } else {
       if(frag > 0){ frag--; render(); }
@@ -453,7 +559,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
       Array.prototype.forEach.call(s.querySelectorAll('[data-frag]'), function(el){ el.classList.add('on'); });
     });
   });
-  window.addEventListener('afterprint', render);
+  window.addEventListener('afterprint', function(){ render(); });
 
   var start = parseInt(location.hash.slice(1), 10) - 1;
   goTo(isNaN(start) ? 0 : start, 0);
